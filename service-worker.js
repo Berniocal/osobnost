@@ -40,6 +40,8 @@ async function addEnhancements(response){
   const headers=new Headers(response.headers);
   headers.set('content-type','text/html; charset=utf-8');
   headers.delete('content-length');
+  headers.delete('content-encoding');
+  headers.delete('etag');
   return new Response(html,{status:response.status,statusText:response.statusText,headers});
 }
 
